@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b0d12"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="RentSaver">
+<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon.svg"><link rel="stylesheet" href="style.css"><title>RentSaver</title>
+</head>
+<body>
+<div id="app">
+<header class="topbar"><div><div class="eyebrow">RENT SAVER</div><h1 id="goalTitle">Аренда</h1></div><button class="icon-btn" data-screen="settings" aria-label="Настройки">⚙</button></header>
+<main>
+<section class="screen active" id="screen-home">
+<div class="hero-card"><div class="status" id="statusBadge">⚪ Настрой цель</div><div class="hero-label">На следующую смену отложи</div><div class="hero-number" id="nextAmount">0 ₽</div><div class="progress-ring-wrap"><div class="progress-ring" id="progressRing"><div class="ring-inner"><strong id="progressPercent">0%</strong><span>накоплено</span></div></div></div><div class="progress-track"><div id="progressBar"></div></div></div>
+<div class="stats-grid"><div class="stat-card"><span>Накоплено</span><strong id="saved">0 ₽</strong></div><div class="stat-card"><span>Осталось</span><strong id="remaining">0 ₽</strong></div><div class="stat-card"><span>До оплаты</span><strong id="dueDate">—</strong></div><div class="stat-card"><span>Рабочих смен</span><strong id="workdaysLeft">0</strong></div><div class="stat-card"><span>Средний взнос</span><strong id="avgSaved">—</strong></div><div class="stat-card"><span>Средний заработок</span><strong id="avgEarned">—</strong></div></div>
+<div class="insight-card" id="insight">Укажи сумму и дату оплаты в настройках.</div><button class="primary-btn" id="addBtn">＋ Внести сумму</button>
+</section>
+<section class="screen" id="screen-history"><div class="section-title">История</div><div id="historyList" class="list"></div><div id="historyEmpty" class="empty">Пока нет внесений.</div><div class="chart-card"><div class="card-title">Рост накоплений</div><canvas id="savingsChart" height="180"></canvas></div></section>
+<section class="screen" id="screen-calendar"><div class="section-title-row"><div class="section-title">Календарь</div><div class="month-nav"><button class="mini-btn" id="prevMonth">‹</button><span id="monthTitle"></span><button class="mini-btn" id="nextMonth">›</button></div></div><div class="calendar-card"><div class="weekdays"><span>Пн</span><span>Вт</span><span>Ср</span><span>Чт</span><span>Пт</span><span>Сб</span><span>Вс</span></div><div id="calendarGrid" class="calendar-grid"></div><div class="calendar-legend"><span><i class="dot work"></i>рабочий</span><span><i class="dot off"></i>выходной</span><span><i class="dot override"></i>изменён</span></div></div><div class="hint">Нажатие по дню переключает его статус. Изменения сохраняются отдельно от шаблона недели.</div></section>
+<section class="screen" id="screen-settings"><div class="section-title">Настройки</div><div class="form-card"><label>Название цели<input id="settingTitle" type="text" maxlength="40"></label><label>Сумма аренды<input id="settingTarget" type="number" min="0" step="100"></label><label>Дата оплаты<input id="settingDue" type="date"></label><div class="label">Обычные рабочие дни</div><div id="weekdayPicker" class="weekday-picker"></div><button class="secondary-btn" id="saveSettings">Сохранить настройки</button></div><div class="form-card danger-card"><div class="card-title">Данные</div><p>Полный сброс удалит цель, историю и изменения календаря с этого устройства.</p><button class="danger-btn" id="resetBtn">Сбросить всё</button></div></section>
+</main>
+<nav class="tabbar"><button class="tab active" data-screen="home"><span>⌂</span><small>Главная</small></button><button class="tab" data-screen="history"><span>↗</span><small>История</small></button><button class="tab" data-screen="calendar"><span>▦</span><small>Календарь</small></button><button class="tab" data-screen="settings"><span>⚙</span><small>Настройки</small></button></nav>
+</div>
+<div class="modal" id="entryModal" aria-hidden="true"><div class="modal-backdrop" data-close></div><div class="sheet"><div class="sheet-head"><h2>Внести сумму</h2><button class="icon-btn" data-close>×</button></div><form id="entryForm"><label>Заработал<input id="earnedInput" type="number" min="0" step="50" required placeholder="8000"></label><label>Отложил<input id="savedInput" type="number" min="0" step="50" required placeholder="3000"></label><label>Дата<input id="entryDate" type="date" required></label><label>Заметка <span class="optional">(необязательно)</span><textarea id="noteInput" maxlength="160" rows="3" placeholder="Например: длинная смена"></textarea></label><button class="primary-btn" type="submit">Сохранить</button></form></div></div>
+<script src="app.js"></script>
+</body></html>
